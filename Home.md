@@ -6,7 +6,7 @@ Here I have documented all features for SSKJpy.
 - BeautifulSoup4
 - requests
   
-We can begin by doing a search. The class itself is called SskjParser, so we can initialize the search by doing:  
+We can initialize the search by doing:  
   
 ```search = SskjParser(keyword)```   
   
@@ -40,6 +40,7 @@ When initialize it, the keyword will get searched immediately (there is an excep
     Example:
     term = "test"; number = 2
     The result would be "testament", because this word is closest to 'test' (after the 'test' itself).
+  **This is the only function that will search the website again, so keep in mind that it will be slower!**
   
 ######keyword()
     Returns the closest keyword.
