@@ -42,7 +42,7 @@ When initialize it, the keyword will get searched immediately (there is an excep
     The result would be "testament", because this word is closest to 'test' (after the 'test' itself).
   **This is the only function that will search the website again, so keep in mind that it will be slower!**
   
-######keyword()
+######keyword
     Returns the closest keyword.
     Sometimes the exact word can't be found in the dictionary, returning the closest word.
     In that case your initial keyword won't be correct. Use this to get the real keyword.
