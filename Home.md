@@ -1,54 +1,39 @@
-###Welcome to the SSKJpy wiki!
+##SSKJpy Wiki!  
 
-Here I have documented all features for SSKJpy.
+SSKJpy is a web scrapper that gets Slovenian definitions. It uses [sskj.si](http://sskj.si/).  
+  
+  
+***
+####1. SSKJParser  
+To start, simply instantiate SSKJParser:  
+##### `parser = SSKJParser()`  
+  
+Arguments:
+- **max_cache_age** *(optional)* - how old the cache can be in seconds
+  
+---
+  
+You're now ready to get definitions:  
+#####`definition = parser.get_definition(word)`  
 
-#####Requirements:
-- BeautifulSoup4
-- requests
-  
-We can initialize the search by doing:  
-  
-```search = SskjParser(keyword)```   
-  
-*keyword* (string) is what we're searching for.  
-When initialize it, the keyword will get searched immediately (there is an exception but it will be explained later).  
-&nbsp;
+Arguments:  
+- **word** - a word you want the definition of  
+- **allow_cache** *(optional)* - bool indicating if you want to check in cache before requesting the word again  
 
-#####Things you can do
-&nbsp;
-######result()
-    Returns a definition of a word (with attributes and the keyword itself)
-    For example: tést  -a m (ẹ̑) 1. postopek za ugotavljanje določenih lastnosti, sposobnosti
-  
-######shortsum()
-    Returns a short summary of a word.
+**Returns** : `Definition` object or `None` of there is no definition  
 
-    Example:
-    keyword = "test"
-    would return "postopek za ugotavljanje določenih lastnosti, sposobnosti, znanja koga, preizkus"
+---
   
-######resultattributes()
-    Returns attributes of a word.
-    Example for "test": -a m (ẹ̑)
+####2. Definition  
+Definition is an object with all the information regarding the searched word.  
   
-######moredefinitions(number)
-    Returns <number>-th definition found in dictionary (sorted by relevancy)
+**Attributes:**
+- **word** - the word you searched for  
+- **keyword** - the closest (or same) word that was found in the dictionary  
+- **summary** - the first definition of the word (the first element of **definitions**)  
+- **definitions** - a list of all definitions  
+- **attributes** - a string of words attributes  
+- **terminology** - the words terminology  
+- **slang** - the words slang  
 
-    Arguments:
-    | number(int) - the consecutive number of a definition that you want
-
-    Example:
-    term = "test"; number = 2
-    The result would be "testament", because this word is closest to 'test' (after the 'test' itself).
-  **This is the only function that will search the website again, so keep in mind that it will be slower!**
-  
-######keyword
-    Returns the closest keyword.
-    Sometimes the exact word can't be found in the dictionary, returning the closest word.
-    In that case your initial keyword won't be correct. Use this to get the real keyword.
-  
-######terminology()
-    Returns the terminology part of a definition.
-  
-######slang()
-    Returns the slang part of a definition.
+*Definition* object also has a `_timestamp` object in float representing the time it was created.  
